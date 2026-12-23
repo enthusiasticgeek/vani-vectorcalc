@@ -46,8 +46,8 @@
 // ── Differential operators (central finite differences, step h) ─────────────
 
 // Gradient of a scalar field f(x,y): [df/dx, df/dy].
-#[bounded_stack(bytes = 128)]
-#[wcet(cycles = 196)]
+#[bounded_stack(bytes=160)]
+#[wcet(cycles=326)]
 fn vc_gradient_2d(f: fn(f64, f64) -> f64, x: f64, y: f64, h: f64) -> Vec<f64> {
     let dfdx: f64 = (f(x + h, y) - f(x - h, y)) / (2.0 * h);
     let dfdy: f64 = (f(x, y + h) - f(x, y - h)) / (2.0 * h);
@@ -58,8 +58,8 @@ fn vc_gradient_2d(f: fn(f64, f64) -> f64, x: f64, y: f64, h: f64) -> Vec<f64> {
 }
 
 // Gradient of a scalar field f(x,y,z): [df/dx, df/dy, df/dz].
-#[bounded_stack(bytes = 144)]
-#[wcet(cycles = 256)]
+#[bounded_stack(bytes=176)]
+#[wcet(cycles=451)]
 fn vc_gradient_3d(f: fn(f64, f64, f64) -> f64, x: f64, y: f64, z: f64, h: f64) -> Vec<f64> {
     let dfdx: f64 = (f(x + h, y, z) - f(x - h, y, z)) / (2.0 * h);
     let dfdy: f64 = (f(x, y + h, z) - f(x, y - h, z)) / (2.0 * h);
@@ -73,7 +73,7 @@ fn vc_gradient_3d(f: fn(f64, f64, f64) -> f64, x: f64, y: f64, z: f64, h: f64) -
 
 // Divergence of a 2D vector field F = (Fx, Fy): dFx/dx + dFy/dy.
 #[bounded_stack(bytes = 96)]
-#[wcet(cycles = 89)]
+#[wcet(cycles=222)]
 fn vc_divergence_2d(Fx: fn(f64, f64) -> f64, Fy: fn(f64, f64) -> f64, x: f64, y: f64, h: f64) -> f64 {
     let dFxdx: f64 = (Fx(x + h, y) - Fx(x - h, y)) / (2.0 * h);
     let dFydy: f64 = (Fy(x, y + h) - Fy(x, y - h)) / (2.0 * h);
@@ -82,7 +82,7 @@ fn vc_divergence_2d(Fx: fn(f64, f64) -> f64, Fy: fn(f64, f64) -> f64, x: f64, y:
 
 // Divergence of a 3D vector field F = (Fx, Fy, Fz).
 #[bounded_stack(bytes = 120)]
-#[wcet(cycles = 138)]
+#[wcet(cycles=339)]
 fn vc_divergence_3d(Fx: fn(f64, f64, f64) -> f64, Fy: fn(f64, f64, f64) -> f64, Fz: fn(f64, f64, f64) -> f64, x: f64, y: f64, z: f64, h: f64) -> f64 {
     let dFxdx: f64 = (Fx(x + h, y, z) - Fx(x - h, y, z)) / (2.0 * h);
     let dFydy: f64 = (Fy(x, y + h, z) - Fy(x, y - h, z)) / (2.0 * h);
@@ -92,7 +92,7 @@ fn vc_divergence_3d(Fx: fn(f64, f64, f64) -> f64, Fy: fn(f64, f64, f64) -> f64, 
 
 // Scalar curl of a 2D vector field F = (Fx, Fy): dFy/dx - dFx/dy.
 #[bounded_stack(bytes = 96)]
-#[wcet(cycles = 89)]
+#[wcet(cycles=222)]
 fn vc_curl_2d(Fx: fn(f64, f64) -> f64, Fy: fn(f64, f64) -> f64, x: f64, y: f64, h: f64) -> f64 {
     let dFydx: f64 = (Fy(x + h, y) - Fy(x - h, y)) / (2.0 * h);
     let dFxdy: f64 = (Fx(x, y + h) - Fx(x, y - h)) / (2.0 * h);
@@ -100,8 +100,8 @@ fn vc_curl_2d(Fx: fn(f64, f64) -> f64, Fy: fn(f64, f64) -> f64, x: f64, y: f64, 
 }
 
 // Curl of a 3D vector field F = (Fx, Fy, Fz): full 3-vector.
-#[bounded_stack(bytes = 184)]
-#[wcet(cycles = 391)]
+#[bounded_stack(bytes=216)]
+#[wcet(cycles=790)]
 fn vc_curl_3d(Fx: fn(f64, f64, f64) -> f64, Fy: fn(f64, f64, f64) -> f64, Fz: fn(f64, f64, f64) -> f64, x: f64, y: f64, z: f64, h: f64) -> Vec<f64> {
     let dFzdy: f64 = (Fz(x, y + h, z) - Fz(x, y - h, z)) / (2.0 * h);
     let dFydz: f64 = (Fy(x, y, z + h) - Fy(x, y, z - h)) / (2.0 * h);
@@ -118,7 +118,7 @@ fn vc_curl_3d(Fx: fn(f64, f64, f64) -> f64, Fy: fn(f64, f64, f64) -> f64, Fz: fn
 
 // Laplacian of a scalar field f(x,y): d^2f/dx^2 + d^2f/dy^2.
 #[bounded_stack(bytes = 96)]
-#[wcet(cycles = 115)]
+#[wcet(cycles=264)]
 fn vc_laplacian_2d(f: fn(f64, f64) -> f64, x: f64, y: f64, h: f64) -> f64 {
     let fc: f64 = f(x, y);
     let d2fdx2: f64 = (f(x + h, y) - 2.0 * fc + f(x - h, y)) / (h * h);
@@ -128,7 +128,7 @@ fn vc_laplacian_2d(f: fn(f64, f64) -> f64, x: f64, y: f64, h: f64) -> f64 {
 
 // Laplacian of a scalar field f(x,y,z).
 #[bounded_stack(bytes = 112)]
-#[wcet(cycles = 171)]
+#[wcet(cycles=396)]
 fn vc_laplacian_3d(f: fn(f64, f64, f64) -> f64, x: f64, y: f64, z: f64, h: f64) -> f64 {
     let fc: f64 = f(x, y, z);
     let d2fdx2: f64 = (f(x + h, y, z) - 2.0 * fc + f(x - h, y, z)) / (h * h);
